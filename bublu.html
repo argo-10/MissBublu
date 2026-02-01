@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aishi 💖 My Valentine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 35px 25px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      max-width: 320px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 28px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background: #ff3366;
+      color: white;
+    }
+
+    #no {
+      background: #ddd;
+      position: absolute;
+      margin-left: 10px;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 5s linear infinite;
+      color: rgba(255,255,255,0.7);
+      z-index: 1;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>
+      Aishi ❤️<br>
+      Will you please be my lil Valentine?
+    </h1>
+
+    <button id="yes" onclick="yesClicked()">YES 💕</button>
+    <button id="no" onmouseover="noClicked()">NO 🙈</button>
+  </div>
+
+  <script>
+    let yesSize = 1;
+    let noSize = 1;
+
+    function noClicked() {
+      yesSize += 0.2;
+      noSize -= 0.15;
+
+      const yesBtn = document.getElementById("yes");
+      const noBtn = document.getElementById("no");
+
+      yesBtn.style.transform = `scale(${yesSize})`;
+      noBtn.style.transform = `scale(${noSize})`;
+
+      // NO button runs away
+      noBtn.style.top = Math.random() * (window.innerHeight - 120) + "px";
+      noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+
+      if (noSize <= 0.3) {
+        noBtn.style.display = "none";
+      }
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1 style="color:white; font-size:32px;">
+          Thanks Bublu 💘🥰<br>
+          Hehehe, You now legally have the right to be my boss ❤️<br><br>
+          I Love you, happy Valentine's Month😉🍷
+        </h1>
+      `;
+    }
+
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }, 300);
+  </script>
+
+</body>
+</html>
